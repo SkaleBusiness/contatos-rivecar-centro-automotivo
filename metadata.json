@@ -1,0 +1,6 @@
+{
+  "name": "RIVECAR — Centro Automotivo",
+  "description": "Tecnologia, precisão e confiança em cada serviço. Agende seu atendimento na Rivecar Centro Automotivo em Rio Verde – GO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

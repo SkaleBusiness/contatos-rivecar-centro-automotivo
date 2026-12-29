@@ -1,0 +1,453 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --rivecar-institutional: #043959;
+    --rivecar-deep: #032A43;
+    --rivecar-tech: #086EA8;
+    --rivecar-led: #00A8FF;
+    --rivecar-white: #FFFFFF;
+    --rivecar-obsidian: #03141F;
+    --skale-red: #C20100;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: #03141F;
+    color: #FFFFFF;
+    font-family: 'Neue Montreal', 'Helvetica Neue', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Desktop stage outer ambient shell */
+.rivecar-stage-bg {
+  background-color: #020E17;
+  background-image: radial-gradient(
+    60% 50% at 50% 18%,
+    rgba(4, 57, 89, 0.42) 0%,
+    rgba(3, 20, 31, 0.94) 60%,
+    rgba(2, 13, 21, 1) 100%
+  );
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Deep automotive institutional backdrop gradients */
+.cockpit-base-gradient {
+  background: radial-gradient(
+    120% 62% at 50% 24%,
+    rgba(8, 110, 168, 0.34) 0%,
+    rgba(4, 57, 89, 0.48) 38%,
+    rgba(3, 42, 67, 0.82) 68%,
+    rgba(3, 20, 31, 1) 100%
+  );
+}
+
+.cockpit-focal-halo {
+  background: radial-gradient(
+    circle,
+    rgba(0, 168, 255, 0.24) 0%,
+    rgba(8, 110, 168, 0.14) 50%,
+    rgba(3, 20, 31, 0) 75%
+  );
+}
+
+.led-beam-cyan {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 168, 255, 0) 0%,
+    rgba(0, 168, 255, 0.85) 50%,
+    rgba(0, 168, 255, 0) 100%
+  );
+}
+
+.led-beam-ice {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 168, 255, 0) 0%,
+    rgba(125, 211, 252, 0.75) 50%,
+    rgba(0, 168, 255, 0) 100%
+  );
+}
+
+.led-rail-vertical {
+  background: linear-gradient(
+    to bottom,
+    transparent 15%,
+    rgba(0, 168, 255, 0.55) 48%,
+    rgba(8, 110, 168, 0.2) 82%,
+    transparent 100%
+  );
+}
+
+/* Seamless progressive fade for the official Rivecar facade photograph.
+   Reaches complete 0% opacity well before the bottom boundary (91%)
+   so no seam, edge, or abrupt color transition is ever visible. */
+.facade-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 1) 14%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0.88) 59%,
+    rgba(0, 0, 0, 0.56) 71%,
+    rgba(0, 0, 0, 0.22) 82%,
+    rgba(0, 0, 0, 0.04) 89%,
+    rgba(0, 0, 0, 0) 93%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 1) 14%,
+    rgba(0, 0, 0, 1) 46%,
+    rgba(0, 0, 0, 0.88) 59%,
+    rgba(0, 0, 0, 0.56) 71%,
+    rgba(0, 0, 0, 0.22) 82%,
+    rgba(0, 0, 0, 0.04) 89%,
+    rgba(0, 0, 0, 0) 93%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.facade-top-vignette {
+  background: linear-gradient(
+    to bottom,
+    rgba(3, 20, 31, 0.56) 0%,
+    rgba(3, 20, 31, 0.16) 58%,
+    rgba(3, 20, 31, 0) 100%
+  );
+}
+
+.facade-edge-blend {
+  background: radial-gradient(
+    110% 80% at 50% 42%,
+    rgba(4, 57, 89, 0) 48%,
+    rgba(3, 20, 31, 0.55) 100%
+  );
+}
+
+.logo-led-aura {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 168, 255, 0.34) 0%,
+    rgba(8, 110, 168, 0.16) 55%,
+    rgba(3, 20, 31, 0) 78%
+  );
+}
+
+.drl-signature-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 168, 255, 0) 0%,
+    rgba(8, 110, 168, 0.6) 22%,
+    rgba(0, 168, 255, 0.95) 50%,
+    rgba(8, 110, 168, 0.6) 78%,
+    rgba(0, 168, 255, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(0, 168, 255, 0.65);
+}
+
+.drl-signature-pulse {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Primary WhatsApp LED CTA styling */
+.cta-primary-shadow {
+  box-shadow:
+    0 14px 36px -10px rgba(0, 168, 255, 0.45),
+    0 4px 16px -4px rgba(3, 20, 31, 0.75);
+}
+
+.cta-primary-orbit {
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 168, 255, 0.22) 0deg,
+    rgba(0, 168, 255, 0.95) 48deg,
+    rgba(255, 255, 255, 0.95) 72deg,
+    rgba(0, 168, 255, 0.9) 98deg,
+    rgba(8, 110, 168, 0.25) 160deg,
+    rgba(0, 168, 255, 0.22) 360deg
+  );
+}
+
+.cta-primary-surface {
+  background: linear-gradient(
+    132deg,
+    rgba(8, 118, 180, 0.92) 0%,
+    rgba(4, 65, 104, 0.95) 52%,
+    rgba(3, 42, 67, 0.98) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(0, 168, 255, 0.25);
+}
+
+.cta-primary-glow {
+  background: radial-gradient(
+    circle,
+    rgba(0, 168, 255, 0.42) 0%,
+    rgba(0, 168, 255, 0) 72%
+  );
+}
+
+.cta-primary-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+/* Secondary Floating Glass Action Cards */
+.cta-secondary-shadow {
+  box-shadow:
+    0 10px 28px -12px rgba(2, 14, 24, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cta-secondary-top-edge {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 168, 255, 0) 0%,
+    rgba(0, 168, 255, 0.55) 50%,
+    rgba(0, 168, 255, 0) 100%
+  );
+}
+
+.cta-secondary-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 168, 255, 0) 0%,
+    rgba(125, 211, 252, 0.12) 50%,
+    rgba(0, 168, 255, 0) 100%
+  );
+}
+
+/* Skale Marketing Institutional Signature Card */
+.skale-card-surface {
+  background: linear-gradient(
+    115deg,
+    rgba(4, 30, 48, 0.88) 0%,
+    rgba(7, 22, 34, 0.94) 55%,
+    rgba(30, 10, 14, 0.92) 100%
+  );
+  box-shadow:
+    0 14px 32px -14px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.skale-top-filament {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(194, 1, 0, 0.78) 82%,
+    rgba(194, 1, 0, 0.18) 100%
+  );
+}
+
+.skale-red-glow {
+  background: radial-gradient(
+    circle,
+    rgba(194, 1, 0, 0.36) 0%,
+    rgba(194, 1, 0, 0) 72%
+  );
+}
+
+.skale-divider {
+  background: linear-gradient(
+    to bottom,
+    rgba(194, 1, 0, 0) 0%,
+    rgba(194, 1, 0, 0.8) 50%,
+    rgba(194, 1, 0, 0) 100%
+  );
+}
+
+.skale-sheen {
+  background: linear-gradient(
+    90deg,
+    rgba(194, 1, 0, 0) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(194, 1, 0, 0) 100%
+  );
+}
+
+/* Subtle architectural grid texture masked radially */
+.tech-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(0, 168, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 168, 255, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 70% at 50% 42%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 70% at 50% 42%,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Cinematic GPU-composited entrance animations */
+@keyframes cockpit-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cockpit-hero-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes led-beam-glide {
+  0% {
+    transform: translate3d(-130%, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(230%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes card-sheen-sweep {
+  0%, 100% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  42% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  43%, 99% {
+    transform: translate3d(240%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes border-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ambient-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.animate-hero-reveal {
+  animation: cockpit-hero-reveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up {
+  animation: cockpit-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-led-beam {
+  animation: led-beam-glide 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-led-beam-slow {
+  animation: led-beam-glide 8.5s cubic-bezier(0.4, 0, 0.2, 1) 2.2s infinite;
+}
+
+.animate-card-sheen {
+  animation: card-sheen-sweep 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.sheen-delay-1 {
+  animation-delay: 0.6s;
+}
+
+.sheen-delay-2 {
+  animation-delay: 2.4s;
+}
+
+.sheen-delay-3 {
+  animation-delay: 4.2s;
+}
+
+.sheen-delay-4 {
+  animation-delay: 3.2s;
+}
+
+.animate-border-orbit {
+  animation: border-orbit 6.5s linear infinite;
+}
+
+.animate-ambient-breathe {
+  animation: ambient-breathe 6s ease-in-out infinite;
+}
+
+.delay-100 { animation-delay: 80ms; }
+.delay-150 { animation-delay: 140ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 260ms; }
+.delay-300 { animation-delay: 320ms; }
+.delay-350 { animation-delay: 380ms; }
+.delay-400 { animation-delay: 440ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-reveal,
+  .animate-fade-up,
+  .animate-led-beam,
+  .animate-led-beam-slow,
+  .animate-card-sheen,
+  .animate-border-orbit,
+  .animate-ambient-breathe {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
